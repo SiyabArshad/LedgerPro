@@ -1,46 +1,119 @@
 # LedgerPro
 
-A simple double-entry ledger app built with Java Servlets, JSP, and PostgreSQL.
+## 🎥 Demo
 
-You record transactions as a debit + credit pair (like real accounting), and account balances are calculated automatically from those entries.
+Watch the project walkthrough on YouTube:
 
-## A note on Tomcat versions
+[![Watch the demo](https://img.youtube.com/vi/squgKS-IO1E/maxresdefault.jpg)](https://youtu.be/squgKS-IO1E)
 
-This project targets **Tomcat 10/11**, which run Jakarta EE (`jakarta.servlet.*` package).
-If you're on Tomcat 9 or older, you're on the old `javax.servlet.*` API instead — swap the
-`jakarta.*` imports in the servlet classes and the `jakarta.*` dependencies in `pom.xml` back
-to their `javax`/old-JSTL equivalents.
+Direct link: https://youtu.be/squgKS-IO1E
+
+---
+
+A simple **double-entry bookkeeping** web application built with **Java Servlets, JSP, JDBC, Maven, and PostgreSQL**.
+
+LedgerPro records every financial transaction as a **debit and credit pair**, following standard accounting principles. Instead of storing account balances, balances are calculated directly from the transaction ledger, ensuring they always remain consistent with the recorded entries.
+
+## Features
+
+* Double-entry bookkeeping system
+* Record transactions as debit and credit entries
+* Automatic account balance calculation from the ledger
+* Account management
+* PostgreSQL database integration
+* Java Servlet + JSP MVC architecture
+* JDBC-based data access
+* Maven build system
+
+## Tech Stack
+
+* Java
+* Jakarta Servlets (Tomcat 10/11)
+* JSP
+* JDBC
+* PostgreSQL
+* Maven
+* HTML
+* CSS
+
+## Tomcat Compatibility
+
+This project targets **Tomcat 10/11**, which uses the **Jakarta EE** (`jakarta.servlet.*`) API.
+
+If you're using **Tomcat 9 or earlier**, replace the `jakarta.*` imports in the servlet classes and the Jakarta dependencies in `pom.xml` with their older `javax.servlet.*` and JSTL equivalents.
 
 ## Setup
 
-1. Create the database:
-```
+### 1. Create the database
+
+```bash
 createdb ledgerpro
 psql -d ledgerpro -f db/schema.sql
 ```
 
-2. Open `src/main/java/com/ledgerpro/util/DBConnection.java` and update the username/password if yours are different from `postgres` / `postgres`.
+### 2. Configure the database
 
-3. Build the project:
+Open:
+
+```text
+src/main/java/com/ledgerpro/util/DBConnection.java
 ```
+
+Update the PostgreSQL username and password if they differ from the default:
+
+```text
+Username: postgres
+Password: postgres
+```
+
+### 3. Build the project
+
+```bash
 mvn clean package
 ```
 
-4. Take the file `target/ledgerpro.war` and drop it into Tomcat's `webapps` folder.
+### 4. Deploy
 
-5. Open your browser:
+Copy the generated WAR file:
+
+```text
+target/ledgerpro.war
 ```
+
+into your Tomcat `webapps` directory.
+
+### 5. Run
+
+Open your browser:
+
+```text
 http://localhost:8080/ledgerpro/
 ```
 
-## What's inside
+## Project Structure
 
-- `model/` – Account and Transaction classes (plain data)
-- `dao/` – all the database queries live here
-- `servlet/` – handles requests, talks to the DAO, forwards to JSP
-- `webapp/*.jsp` – the actual pages
-- `db/schema.sql` – creates the tables and adds a few starter accounts
+```text
+src/
+├── model/        # Account and Transaction classes
+├── dao/          # Database access layer
+├── servlet/      # Request handling and business logic
+└── webapp/       # JSP views
 
-## How the accounting part works
+db/
+└── schema.sql    # Database schema and starter accounts
+```
 
-Every transaction has a debit account and a credit account. Instead of storing a "balance" number on each account (which can get out of sync), the balance is calculated every time by adding up all the transactions. This is basically how real bookkeeping works.
+## How Double-Entry Bookkeeping Works
+
+Every transaction affects two accounts:
+
+* One account is **debited**
+* One account is **credited**
+
+LedgerPro stores transaction entries instead of maintaining account balances. Whenever a balance is needed, it is calculated by summing all related debit and credit entries in the ledger.
+
+This approach mirrors real-world accounting systems and ensures balances always stay synchronized with transaction history.
+
+## License
+
+This project is available for learning, experimentation, and portfolio purposes.
